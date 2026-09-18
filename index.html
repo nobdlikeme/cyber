@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lublu.bakery — Parisian Pastry Atelier & Visual Lookbook</title>
+  <meta name="description" content="A modern, ultra-luxurious French-inspired visual showcase for lublu.bakery. Editorial photography of artisanal sourdough, delicate laminated viennoiserie, and tactile bakery craft.">
+  
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            linen: '#F8FAFC',
+            ink: '#0F172A',
+            slateMuted: '#64748B',
+            mauve: {
+              DEFAULT: '#cfb7c7',
+              hover: '#be9fb5',
+              soft: '#b7a3ac',
+              sheer: 'rgba(207, 183, 199, 0.125)',
+              border: 'rgba(207, 183, 199, 0.2)',
+              glow: 'rgba(207, 183, 199, 0.35)'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ultra-luxurious bespoke styles */
+    ::selection {
+      background-color: #cfb7c7;
+      color: #0F172A;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    .rose-divider {
+      border-color: rgba(207, 183, 199, 0.2);
+    }
+
+    .subtle-shadow {
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(207, 183, 199, 0.15);
+    }
+
+    .macro-frame-shadow {
+      box-shadow: 0 25px 60px -20px rgba(15, 23, 42, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .frosted-nav {
+      background-color: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(207, 183, 199, 0.2);
+    }
+
+    .pill-badge {
+      background-color: rgba(248, 250, 252, 0.9);
+      border: 1px solid rgba(207, 183, 199, 0.35);
+      color: #b7a3ac;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Subtle image hover zoom */
+    .img-zoom-container {
+      overflow: hidden;
+    }
+    
+    .img-zoom-target {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s ease;
+    }
+    
+    .img-zoom-container:hover .img-zoom-target {
+      transform: scale(1.05);
+    }
+
+    /* Tactile button press */
+    .btn-atelier {
+      background-color: #cfb7c7;
+      color: #0F172A;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-atelier:hover {
+      background-color: #be9fb5;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(207, 183, 199, 0.6);
+    }
+
+    .btn-atelier:active {
+      transform: scale(0.98);
+    }
+
+    /* Modal fade in */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased selection:bg-mauve selection:text-ink">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 frosted-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Avatar & Wordmark -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#cfb7c7] to-white border border-[#cfb7c7]/40 overflow-hidden shadow-sm transition-transform duration-500 group-hover:scale-105">
+          <img 
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=160&auto=format&fit=crop&q=80" 
+            alt="lublu.bakery seal" 
+            class="w-full h-full object-cover rounded-full"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-editorial text-2xl font-bold tracking-tight text-ink group-hover:text-[#be9fb5] transition-colors">
+            lublu.bakery
+          </span>
+          <span class="text-[10px] tracking-[0.25em] uppercase text-slateMuted font-medium -mt-1">
+            Parisian Atelier
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Anchors -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.15em] uppercase text-slateMuted">
+        <a href="#daily-bake" class="hover:text-ink transition-colors">The Daily Bake</a>
+        <a href="#lookbook" class="hover:text-ink transition-colors">Visual Lookbook</a>
+        <a href="#philosophy" class="hover:text-ink transition-colors">Atelier Craft</a>
+        <a href="#studio" class="hover:text-ink transition-colors">The Studio</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-4">
+        <a 
+          href="https://instagram.com/lublu.bakery" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="btn-atelier inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider text-ink shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Follow @lublu.bakery</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- AMBIENT ATELIER BANNER TICKER -->
+  <div class="bg-linen border-b border-[#cfb7c720] py-2.5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-4 text-[11px] uppercase tracking-[0.2em] text-[#b7a3ac]">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#cfb7c7] animate-pulse"></span>
+      <span>Daily Bake Awakening • Stone-Milled Heritage Wheats • Normandy Lamination • Limited Oven Runs</span>
+      <span class="hidden sm:inline">• Flagship Paris IVe</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- EDITORIAL HERO SECTION (Asymmetrical Split Screen) -->
+    <section class="relative pt-12 pb-24 md:py-24 bg-white overflow-hidden">
+      <!-- Gentle Background Radial Glow -->
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#cfb7c7]/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- LEFT COLUMN: Editorial Narrative & Brand Stance -->
+          <div class="lg:col-span-6 flex flex-col items-start">
+            
+            <!-- Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full pill-badge text-[11px] mb-8 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#b7a3ac]"></span>
+              <span>The Atelier • @lublu.bakery</span>
+            </div>
+
+            <!-- Elegant Large Heading -->
+            <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-light text-ink leading-[1.08] mb-6">
+              lublu.bakery <br/>
+              <span class="italic font-normal text-ink/90">Crafted for the Senses</span>
+            </h1>
+
+            <!-- Single-sentence introduction to the daily bake -->
+            <p class="text-slateMuted text-lg sm:text-xl font-normal leading-relaxed max-w-xl mb-10">
+              Awakening before the Parisian dawn to fold stone-milled heritage grains, wild 12-year mother levain, and churned Normandy butter into transient edible art.
+            </p>
+
+            <!-- Curated Micro-Metadata Details -->
+            <div class="w-full pt-8 border-t border-[#cfb7c720] grid grid-cols-3 gap-6 text-left">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.2em] text-[#b7a3ac] mb-1">Method</span>
+                <span class="text-xs font-medium text-ink">72-Hr Cold Autolyse</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.2em] text-[#b7a3ac] mb-1">Terroir</span>
+                <span class="text-xs font-medium text-ink">Beauce & Brittany</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.2em] text-[#b7a3ac] mb-1">Butter Lamination</span>
+                <span class="text-xs font-medium text-ink">81 Crisp Layers</span>
+              </div>
+            </div>
+
+            <!-- Visual Anchor Button -->
+            <div class="mt-10 flex items-center gap-6">
+              <a 
+                href="#daily-bake" 
+                class="group inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-semibold text-ink hover:text-[#b7a3ac] transition-colors"
+              >
+                <span>Explore The Morning Oven</span>
+                <span class="w-8 h-[1px] bg-ink group-hover:bg-[#b7a3ac] group-hover:w-12 transition-all"></span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Tall, Portrait-Oriented Frame (Aspect 4:5) -->
+          <div class="lg:col-span-6 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md lg:max-w-none">
+              
+              <!-- Subtle Frame Decorative Line -->
+              <div class="absolute -inset-3 rounded-3xl border border-[#cfb7c720] -z-10 transform -rotate-1 hidden sm:block"></div>
+              
+              <!-- Main 4:5 Macro Portrait Frame -->
+              <div class="relative aspect-[4/5] rounded-3xl overflow-hidden img-zoom-container macro-frame-shadow border border-[#cfb7c720] bg-linen">
+                <img 
+                  src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&auto=format&fit=crop&q=85" 
+                  alt="Macro shot of freshly baked golden laminated croissant by lublu.bakery" 
+                  class="w-full h-full object-cover img-zoom-target"
+                />
+
+                <!-- Floating Editorial Badge / Pill Tag -->
+                <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-[#cfb7c7]/30 shadow-lg flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#cfb7c7]"></div>
+                    <div>
+                      <h4 class="font-editorial text-lg text-ink font-semibold leading-tight">Croissant Pur Beurre</h4>
+                      <p class="text-[11px] text-slateMuted tracking-wider uppercase font-medium">AOP Charentes-Poitou Butter • 8:00 AM Pull</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-editorial italic text-[#b7a3ac]">Batch No. 01</span>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+      <hr class="border-t rose-divider">
+    </div>
+
+    <!-- THE DAILY BAKE (Visual Featurette) -->
+    <!-- Curated 2-column panoramic feature highlighting artisanal loaves, scoring details, rustic crust textures -->
+    <section id="daily-bake" class="py-24 bg-linen/50">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        
+        <!-- Header Strip -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#cfb7c720]">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-badge text-[10px] mb-3 font-medium">
+              <span>Sensory Showcase</span>
+            </div>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-ink">
+              The Daily Bake
+            </h2>
+          </div>
+          <p class="text-slateMuted text-sm max-w-md mt-4 md:mt-0 font-normal leading-relaxed">
+            A fleeting morning chronicle of flour dusting, steam, caramelized crusts, and delicate open crumb structure.
+          </p>
+        </div>
+
+        <!-- 2-COLUMN PANORAMIC FEATURETTE GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14">
+          
+          <!-- ITEM 1: Le Pain de Campagne Sauvage -->
+          <div class="group flex flex-col bg-white rounded-3xl p-6 sm:p-8 border border-[#cfb7c720] subtle-shadow transition-all duration-500 hover:border-[#cfb7c7]/50">
+            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden img-zoom-container mb-6 bg-linen relative">
+              <img 
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&auto=format&fit=crop&q=85" 
+                alt="Artisanal sourdough bread loaf with rustic scoring and flour dusting" 
+                class="w-full h-full object-cover img-zoom-target"
+              />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-[#b7a3ac] font-medium border border-[#cfb7c7]/30">
+                Wild Leaven Hearth
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Le Pain de Campagne Sauvage</h3>
+                  <span class="text-xs font-sans tracking-widest text-[#b7a3ac] uppercase">72H Ferment</span>
+                </div>
+                <!-- Poetic Tasting Notes -->
+                <p class="text-slateMuted text-sm leading-relaxed mb-4">
+                  Blistered mahogany crust dusted in rye flour. Breaking the ear reveals a pearlescent, custard-like crumb with aromas of toasted hazelnut, wild blossoms, and delicate lactic acidity.
+                </p>
+              </div>
+              <!-- Minimal Ingredients Ribbon -->
+              <div class="pt-4 border-t border-[#cfb7c720] flex items-center justify-between text-[11px] text-slateMuted">
+                <span class="font-medium text-ink">Ingredients</span>
+                <span class="italic text-[#b7a3ac]">Stoneground Red Fife Wheat, 12-Year Levain, Guérande Salt, Spring Water</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 2: Baguette de Tradition l'Épi -->
+          <div class="group flex flex-col bg-white rounded-3xl p-6 sm:p-8 border border-[#cfb7c720] subtle-shadow transition-all duration-500 hover:border-[#cfb7c7]/50">
+            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden img-zoom-container mb-6 bg-linen relative">
+              <img 
+                src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=1000&auto=format&fit=crop&q=85" 
+                alt="Rustic country sourdough boule with dark caramelized crust" 
+                class="w-full h-full object-cover img-zoom-target"
+              />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-[#b7a3ac] font-medium border border-[#cfb7c7]/30">
+                Stone Deck Oven
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Boule Rustique au Levain</h3>
+                  <span class="text-xs font-sans tracking-widest text-[#b7a3ac] uppercase">Direct Hearth</span>
+                </div>
+                <!-- Poetic Tasting Notes -->
+                <p class="text-slateMuted text-sm leading-relaxed mb-4">
+                  Hand-scored blade incisions creating a resonant blistered crown. A deep singing crust with profound caramelization, giving way to an open, glossy crumb structure.
+                </p>
+              </div>
+              <!-- Minimal Ingredients Ribbon -->
+              <div class="pt-4 border-t border-[#cfb7c720] flex items-center justify-between text-[11px] text-slateMuted">
+                <span class="font-medium text-ink">Ingredients</span>
+                <span class="italic text-[#b7a3ac]">French T80 Demi-Complète Flour, Heritage Einkorn, Grey Sea Salt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 3: Pain au Chocolat Grand Cru -->
+          <div class="group flex flex-col bg-white rounded-3xl p-6 sm:p-8 border border-[#cfb7c720] subtle-shadow transition-all duration-500 hover:border-[#cfb7c7]/50">
+            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden img-zoom-container mb-6 bg-linen relative">
+              <img 
+                src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=1000&auto=format&fit=crop&q=85" 
+                alt="Close-up of golden laminated pastries and warm bakery breads" 
+                class="w-full h-full object-cover img-zoom-target"
+              />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-[#b7a3ac] font-medium border border-[#cfb7c7]/30">
+                Laminated Viennoiserie
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">Pain au Chocolat Grand Cru</h3>
+                  <span class="text-xs font-sans tracking-widest text-[#b7a3ac] uppercase">Double Baton</span>
+                </div>
+                <!-- Poetic Tasting Notes -->
+                <p class="text-slateMuted text-sm leading-relaxed mb-4">
+                  Eighty-one gossamer butter strata baked to a deep amber lacquer. Folded with twin batons of bittersweet 70% Valrhona dark chocolate that gently liquefy under heat.
+                </p>
+              </div>
+              <!-- Minimal Ingredients Ribbon -->
+              <div class="pt-4 border-t border-[#cfb7c720] flex items-center justify-between text-[11px] text-slateMuted">
+                <span class="font-medium text-ink">Ingredients</span>
+                <span class="italic text-[#b7a3ac]">Normandy Churned Butter 84%, Valrhona Guanaja 70%, Unbleached Wheat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM 4: Brioche Feuilletée & Fleur de Sel -->
+          <div class="group flex flex-col bg-white rounded-3xl p-6 sm:p-8 border border-[#cfb7c720] subtle-shadow transition-all duration-500 hover:border-[#cfb7c7]/50">
+            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden img-zoom-container mb-6 bg-linen relative">
+              <img 
+                src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=1000&auto=format&fit=crop&q=85" 
+                alt="Cross section of open crumb artisanal loaf with open aeration" 
+                class="w-full h-full object-cover img-zoom-target"
+              />
+              <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-widest text-[#b7a3ac] font-medium border border-[#cfb7c7]/30">
+                Alvéolage Secret
+              </div>
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between mb-2">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">L’Alvéolage Ouvert</h3>
+                  <span class="text-xs font-sans tracking-widest text-[#b7a3ac] uppercase">Open Crumb Study</span>
+                </div>
+                <!-- Poetic Tasting Notes -->
+                <p class="text-slateMuted text-sm leading-relaxed mb-4">
+                  The quintessential proof of gentle hands and prolonged fermentation: magnificent translucent chambers trapping aroma and delivering an impossibly light, cloud-like texture.
+                </p>
+              </div>
+              <!-- Minimal Ingredients Ribbon -->
+              <div class="pt-4 border-t border-[#cfb7c720] flex items-center justify-between text-[11px] text-slateMuted">
+                <span class="font-medium text-ink">Ingredients</span>
+                <span class="italic text-[#b7a3ac]">88% High Hydration, Spelt Flour, Natural Sourdough Culture, Sea Salt</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- POETIC ATELIER INTERLUDE (Tactile Quote & Quiet Luxury) -->
+    <section id="philosophy" class="py-20 bg-white border-y border-[#cfb7c720] relative">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-[#b7a3ac] mb-4 block font-medium">
+          The Atelier Manifesto
+        </span>
+        <blockquote class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-light text-ink leading-snug">
+          “Bread is patience made tangible. We measure time not by ticking clocks, but by the quiet expansion of the levain and the singing crackle of crusts cooling on wooden racks.”
+        </blockquote>
+        <div class="mt-8 flex items-center justify-center gap-3">
+          <div class="w-8 h-[1px] bg-[#cfb7c7]"></div>
+          <span class="text-xs tracking-[0.2em] uppercase text-slateMuted font-medium">lublu.bakery • Paris IVe</span>
+          <div class="w-8 h-[1px] bg-[#cfb7c7]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUTIQUE GALLERY & LOOKBOOK -->
+    <!-- Clean 3x3 square grid (aspect-square) showcasing close-ups of bakery life -->
+    <section id="lookbook" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#cfb7c720]">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-badge text-[10px] mb-3 font-medium">
+              <span>Parisian Lookbook</span>
+            </div>
+            <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-ink">
+              Boutique Gallery
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 mt-4 md:mt-0 text-xs font-medium text-slateMuted">
+            <span>Click any tile to enter the atelier lightbox</span>
+          </div>
+        </div>
+
+        <!-- 3x3 SQUARE GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="gallery-grid">
+          
+          <!-- Tile 1 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(0)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&auto=format&fit=crop&q=85" 
+              alt="Golden croissants cooling on bakery rack" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">01 • Viennoiserie</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Honeycomb Lamination</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Normandy butter folding at 4°C</p>
+            </div>
+          </div>
+
+          <!-- Tile 2 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(1)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&auto=format&fit=crop&q=85" 
+              alt="Artisanal sourdough loaves resting on linen" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">02 • Sourdough Hearth</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Rye Flour Dusting</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Wicker banneton spiral imprint</p>
+            </div>
+          </div>
+
+          <!-- Tile 3 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(2)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=800&auto=format&fit=crop&q=85" 
+              alt="Crisp sourdough ear after blistering in stone hearth" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">03 • The Crust</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Scored Blistered Ear</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Steam injection at 250°C</p>
+            </div>
+          </div>
+
+          <!-- Tile 4 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(3)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800&auto=format&fit=crop&q=85" 
+              alt="Baker's hands shaping rustic bread dough" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">04 • Atelier Craft</span>
+              <h4 class="font-editorial text-xl text-white font-medium">The Baker's Touch</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Gentle tension building & boule shaping</p>
+            </div>
+          </div>
+
+          <!-- Tile 5 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(4)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=800&auto=format&fit=crop&q=85" 
+              alt="Honeycomb crumb aeration in freshly sliced bread" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">05 • Crumb Structure</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Wild Open Alvéolage</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Translucent pockets of fermentation</p>
+            </div>
+          </div>
+
+          <!-- Tile 6 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(5)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&auto=format&fit=crop&q=85" 
+              alt="Warm loaves and sweet pastries displayed in Parisian morning light" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">06 • Morning Display</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Fresh From Stone Deck</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Golden loaves cooling at sunrise</p>
+            </div>
+          </div>
+
+          <!-- Tile 7 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(6)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=800&auto=format&fit=crop&q=85" 
+              alt="Baker's wooden table with flour dusting and scoring lame" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">07 • Tactile Tools</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Stone & Steel</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Traditional curved French razor lame</p>
+            </div>
+          </div>
+
+          <!-- Tile 8 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(7)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=800&auto=format&fit=crop&q=85" 
+              alt="Delicate French pastries and finished tarts" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">08 • Finitions</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Haute Pâtisserie</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Caramelized glaze and fleur de sel finish</p>
+            </div>
+          </div>
+
+          <!-- Tile 9 -->
+          <div 
+            class="gallery-item group relative aspect-square rounded-2xl overflow-hidden cursor-pointer bg-linen border border-[#cfb7c720] subtle-shadow"
+            onclick="openLightbox(8)"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=800&auto=format&fit=crop&q=85" 
+              alt="Rustic artisanal loaf with open crumb and golden crust" 
+              class="w-full h-full object-cover img-zoom-target transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-[10px] uppercase tracking-widest text-[#cfb7c7] font-semibold mb-1">09 • Heritage Harvest</span>
+              <h4 class="font-editorial text-xl text-white font-medium">Ancient Emmer & Spelt</h4>
+              <p class="text-xs text-white/80 font-light mt-1">Unfiltered biodynamic grain milling</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FLAGSHIP STUDIO DETAILS (Minimalist Editorial Presence) -->
+    <section id="studio" class="py-20 bg-linen/70 border-t border-[#cfb7c720]">
+      <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+          
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-[#b7a3ac] font-medium block">
+              The Flagship
+            </span>
+            <h3 class="font-editorial text-2xl text-ink font-medium">Parisian Atelier</h3>
+            <p class="text-slateMuted text-sm leading-relaxed">
+              18 Rue des Rosiers, Marais<br>
+              75004 Paris, France
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-[#b7a3ac] font-medium block">
+              The Oven Hours
+            </span>
+            <h3 class="font-editorial text-2xl text-ink font-medium">Morning Pulls</h3>
+            <p class="text-slateMuted text-sm leading-relaxed">
+              Tuesday — Sunday: 07:00 until sold out<br>
+              Stone decks fire at dawn
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-[0.25em] text-[#b7a3ac] font-medium block">
+              Global Connection
+            </span>
+            <h3 class="font-editorial text-2xl text-ink font-medium">Direct Inquiries</h3>
+            <p class="text-slateMuted text-sm leading-relaxed">
+              bonjour@lublu-bakery.com<br>
+              Dispatch worldwide for specialty goods
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMALIST ATELIER FOOTER -->
+  <footer class="bg-white border-t border-[#cfb7c720] py-16">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col items-center justify-center text-center">
+      
+      <!-- Circular Monogram (LB) -->
+      <div class="w-14 h-14 rounded-full border border-[#cfb7c7]/50 flex items-center justify-center mb-6 bg-linen shadow-sm">
+        <span class="font-editorial text-2xl font-bold tracking-tighter text-ink italic">
+          LB
+        </span>
+      </div>
+
+      <!-- Wordmark -->
+      <h3 class="font-editorial text-3xl font-light text-ink tracking-tight mb-2">
+        lublu.bakery
+      </h3>
+
+      <!-- Subtle Studio Location Copy -->
+      <p class="text-xs uppercase tracking-[0.25em] text-slateMuted mb-6 font-medium">
+        Flagship Studio • Worldwide Shipping
+      </p>
+
+      <!-- 1px Fine Rose Divider -->
+      <div class="w-24 h-[1px] bg-[#cfb7c7]/40 mb-6"></div>
+
+      <!-- Brand Copyright & Credits -->
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-[11px] text-slateMuted/80 font-normal">
+        <span>© 2026 lublu.bakery. All rights reserved.</span>
+        <span class="hidden sm:inline">•</span>
+        <a href="https://instagram.com/lublu.bakery" target="_blank" class="hover:text-ink transition-colors">
+          Instagram @lublu.bakery
+        </a>
+        <span class="hidden sm:inline">•</span>
+        <span>Paris • New York</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE ATELIER LIGHTBOX MODAL -->
+  <div 
+    id="lightbox-modal" 
+    class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 sm:p-8"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#cfb7c7]/40 flex flex-col md:flex-row max-h-[90vh]">
+      
+      <!-- Close Button -->
+      <button 
+        onclick="closeLightbox()"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md text-ink flex items-center justify-center hover:bg-white shadow-md transition-all active:scale-95"
+        aria-label="Close"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Left: High-Res Image Display -->
+      <div class="md:w-3/5 bg-linen relative overflow-hidden flex items-center justify-center aspect-square md:aspect-auto">
+        <img 
+          id="lightbox-img" 
+          src="" 
+          alt="" 
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Right: Curated Tasting & Craft Notes -->
+      <div class="md:w-2/5 p-8 flex flex-col justify-between bg-white overflow-y-auto">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pill-badge text-[10px] mb-4 font-medium">
+            <span id="lightbox-badge">Atelier Archive</span>
+          </div>
+          <h3 id="lightbox-title" class="font-editorial text-3xl font-medium text-ink mb-3 leading-snug">
+            Title
+          </h3>
+          <p id="lightbox-desc" class="text-slateMuted text-sm leading-relaxed mb-6">
+            Description
+          </p>
+
+          <div class="space-y-4 pt-6 border-t border-[#cfb7c720]">
+            <div>
+              <span class="block text-[10px] uppercase tracking-widest text-[#b7a3ac] mb-1">Terroir & Ferment</span>
+              <span id="lightbox-origin" class="text-xs font-medium text-ink">Stoneground French Heritage</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-widest text-[#b7a3ac] mb-1">Baking Profile</span>
+              <span id="lightbox-profile" class="text-xs font-medium text-ink">250°C Steam Hearth • Batch No. 418</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="pt-8 mt-6 border-t border-[#cfb7c720] flex items-center justify-between">
+          <button 
+            onclick="prevLightbox(event)"
+            class="px-4 py-2 rounded-full border border-[#cfb7c7]/30 text-xs font-medium text-ink hover:bg-linen transition-colors active:scale-95"
+          >
+            ← Previous
+          </button>
+          <span id="lightbox-counter" class="text-xs font-mono text-[#b7a3ac]">01 / 09</span>
+          <button 
+            onclick="nextLightbox(event)"
+            class="px-4 py-2 rounded-full border border-[#cfb7c7]/30 text-xs font-medium text-ink hover:bg-linen transition-colors active:scale-95"
+          >
+            Next →
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX JAVASCRIPT -->
+  <script>
+    const galleryData = [
+      {
+        src: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1400&auto=format&fit=crop&q=90',
+        badge: '01 • Viennoiserie',
+        title: 'Honeycomb Lamination',
+        desc: 'Eighty-one fine butter folds created in temperature-controlled marble rooms. Each croissant expands into a delicate web of honeycombed aeration.',
+        origin: 'AOP Charentes-Poitou Butter 84% • T55 French Grain',
+        profile: '210°C Deck • Pulled fresh at 07:15'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1400&auto=format&fit=crop&q=90',
+        badge: '02 • Sourdough Hearth',
+        title: 'Rye Flour Dusting',
+        desc: 'Resting overnight in natural cane bannetons. The dusting of coarse whole rye leaves an organic helical imprint across the mahogany skin.',
+        origin: 'Stoneground Red Fife & Winter Wheat • Guérande Sea Salt',
+        profile: 'Cold retarded for 24 hours at 4°C'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=1400&auto=format&fit=crop&q=90',
+        badge: '03 • The Crust',
+        title: 'Scored Blistered Ear',
+        desc: 'The single razor stroke opens under high-pressure steam, bursting into a sharp ear that caramelizes to deep roasted walnut notes.',
+        origin: 'Ancient Einkorn & Demi-Complète Spelt',
+        profile: '250°C Chamotte Stone Deck • 38 Minute Bake'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=1400&auto=format&fit=crop&q=90',
+        badge: '04 • Atelier Craft',
+        title: 'The Baker’s Touch',
+        desc: 'Gentle bench rest and cupping tension without degasification. Preserving the microscopic carbon chambers cultivated during slow bulk rise.',
+        origin: 'Biodynamic Untreated French Heritage Flour',
+        profile: 'Hand shaped at 04:30 AM'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=1400&auto=format&fit=crop&q=90',
+        badge: '05 • Crumb Structure',
+        title: 'Wild Open Alvéolage',
+        desc: 'Irregular, translucent chambers with glossy cell walls that melt on the tongue like custard, leaving notes of wild honeysuckle and roasted cereal.',
+        origin: '88% High Hydration • Natural Levain Mother',
+        profile: 'Tested via hydration hydrometry'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=1400&auto=format&fit=crop&q=90',
+        badge: '06 • Morning Display',
+        title: 'Fresh From Stone Deck',
+        desc: 'Arranged in the atelier window as the sun hits the Seine. The crackling sound of cooling crusts fills the quiet morning room.',
+        origin: 'Daily Selection of Boules & Viennoiserie',
+        profile: 'First morning pull at 07:00'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1400&auto=format&fit=crop&q=90',
+        badge: '07 • Tactile Tools',
+        title: 'Stone & Steel',
+        desc: 'Honoring centuries of French tradition with hand-curved carbon steel blades, unbleached linen couches, and cherrywood peels.',
+        origin: 'Crafted in Thiers, France',
+        profile: 'Every cut is intuitive to the dough tension'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=1400&auto=format&fit=crop&q=90',
+        badge: '08 • Finitions',
+        title: 'Haute Pâtisserie',
+        desc: 'Finished with wild cardamom syrup, crystallized Madagascar vanilla sugar, and hand-harvested fleur de sel flakes.',
+        origin: 'Single-Origin Spices & Normandy Dairy',
+        profile: 'Daily limited atelier runs'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=1400&auto=format&fit=crop&q=90',
+        badge: '09 • Heritage Harvest',
+        title: 'Ancient Emmer & Spelt',
+        desc: 'Milled on Astrié stone mills that preserve the wheat germ intact, delivering unmatched golden tint and aromatic complexity.',
+        origin: 'Selected micro-mills in Île-de-France',
+        profile: 'Whole Grain Sourdough Hearth'
+      }
+    ];
+
+    let currentIndex = 0;
+    const modal = document.getElementById('lightbox-modal');
+    const imgEl = document.getElementById('lightbox-img');
+    const badgeEl = document.getElementById('lightbox-badge');
+    const titleEl = document.getElementById('lightbox-title');
+    const descEl = document.getElementById('lightbox-desc');
+    const originEl = document.getElementById('lightbox-origin');
+    const profileEl = document.getElementById('lightbox-profile');
+    const counterEl = document.getElementById('lightbox-counter');
+
+    function updateModalContent(index) {
+      const item = galleryData[index];
+      imgEl.src = item.src;
+      imgEl.alt = item.title;
+      badgeEl.textContent = item.badge;
+      titleEl.textContent = item.title;
+      descEl.textContent = item.desc;
+      originEl.textContent = item.origin;
+      profileEl.textContent = item.profile;
+      counterEl.textContent = `0${index + 1} / 0${galleryData.length}`;
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateModalContent(currentIndex);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    function prevLightbox(e) {
+      if (e) e.stopPropagation();
+      currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
+      updateModalContent(currentIndex);
+    }
+
+    function nextLightbox(e) {
+      if (e) e.stopPropagation();
+      currentIndex = (currentIndex + 1) % galleryData.length;
+      updateModalContent(currentIndex);
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === modal) {
+        closeLightbox();
+      }
+    }
+
+    // Keyboard support
+    window.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevLightbox();
+      if (e.key === 'ArrowRight') nextLightbox();
+    });
+  </script>
+
+</body>
+</html>
