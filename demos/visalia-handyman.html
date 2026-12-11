@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visalia Handyman — Visalia, CA | 5.0★ Reliable Home Repairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#FBF9F6; --card:#FFFFFF; --ink:#1C242B; --muted:#5B646D; --terra:#C2410C; --line:rgba(28,36,43,0.1); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; padding-bottom:68px; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  header { background:rgba(251,249,246,0.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+  header .inner { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .brand { font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; letter-spacing:-0.02em; }
+  .brand span { color:var(--terra); }
+  .cta { padding:11px 18px; border-radius:8px; background:var(--terra); color:#FFF; font-weight:700; font-size:14px; display:inline-block; }
+
+  .hero { padding:60px 0 48px; }
+  .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:#FFEDD5; color:#9A3412; font-size:12px; font-weight:700; }
+  h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(38px,5vw,60px); line-height:1.04; letter-spacing:-0.03em; margin:16px 0; max-width:760px; }
+  .lead { font-size:17px; line-height:1.65; color:var(--muted); max-width:580px; margin:0 0 28px; }
+
+  .checklist-box { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 12px 30px rgba(28,36,43,0.05); }
+  .checklist-box h3 { font-family:'Space Grotesk',sans-serif; font-size:22px; margin:0 0 6px; }
+  .checklist-box p { margin:0 0 18px; font-size:14px; color:var(--muted); }
+  .items { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .item { padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-size:13.5px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:all 0.15s; }
+  .item.active { background:var(--ink); border-color:var(--ink); color:#FFF; }
+  .check-foot { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:44px 0 56px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card h4 { margin:0 0 8px; font-family:'Space Grotesk',sans-serif; font-size:18px; color:var(--terra); }
+  .card p { margin:0; font-size:14px; color:var(--muted); line-height:1.6; }
+
+  .pitch-bar { position:fixed; bottom:0; left:0; right:0; background:#05070A; color:#F1F5F9; border-top:2px solid #38BDF8; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; z-index:50; }
+  .pitch-bar a { color:#38BDF8; font-weight:700; }
+  @media(max-width:820px){ .items,.grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap inner">
+    <div class="brand">Visalia <span>Handyman</span></div>
+    <a href="tel:+15596026307" class="cta">Call (559) 602-6307</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">★ 5.0 Google Rating · Visalia, CA</span>
+    <h1>Clean, On-Time Home Repairs Across Visalia.</h1>
+    <p class="lead">Knock out your entire honey-do list in one visit. From drywall patches and door alignment to fixture swaps and mounting—done neatly and priced fairly.</p>
+
+    <div class="checklist-box">
+      <h3>Interactive Honey-Do Checklist</h3>
+      <p>Tap the repairs you need around your Visalia home:</p>
+      <div class="items">
+        <div class="item active" onclick="toggleTask(this)"><span>Drywall Patch &amp; Paint</span><span>✓</span></div>
+        <div class="item" onclick="toggleTask(this)"><span>Door &amp; Lock Alignment</span><span>+</span></div>
+        <div class="item" onclick="toggleTask(this)"><span>TV &amp; Shelf Mounting</span><span>+</span></div>
+        <div class="item" onclick="toggleTask(this)"><span>Faucet / Fixture Swap</span><span>+</span></div>
+        <div class="item" onclick="toggleTask(this)"><span>Fence &amp; Gate Repair</span><span>+</span></div>
+        <div class="item" onclick="toggleTask(this)"><span>Caulking &amp; Trim</span><span>+</span></div>
+      </div>
+      <div class="check-foot">
+        <strong id="taskSummary" style="font-size:14px;">1 item selected: Drywall Patch &amp; Paint</strong>
+        <a href="tel:+15596026307" class="cta">Call (559) 602-6307 for Estimate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h4>5.0-Star Local Care</h4>
+      <p>Visalia homeowners trust us to show up on time, protect floors, and leave every workspace spotless.</p>
+    </div>
+    <div class="card">
+      <h4>One-Visit Efficiency</h4>
+      <p>Bundle small interior and exterior fixes into a single appointment instead of calling three separate trades.</p>
+    </div>
+    <div class="card">
+      <h4>Straightforward Quotes</h4>
+      <p>Clear communication and honest pricing before any work starts.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pitch-bar">
+  <span>Preview site crafted for <strong>Visalia Handyman</strong> by <a href="https://cyber-module.com" target="_blank">Cyber-Module</a></span>
+  <span>Want this live on your domain? Call/Text <a href="tel:+13233513430">323-351-3430</a></span>
+</div>
+
+<script>
+  function toggleTask(el) {
+    el.classList.toggle('active');
+    el.lastElementChild.textContent = el.classList.contains('active') ? '✓' : '+';
+    const picked = [...document.querySelectorAll('.item.active')].map(i => i.firstElementChild.textContent);
+    document.getElementById('taskSummary').textContent = picked.length
+      ? `${picked.length} item${picked.length > 1 ? 's' : ''} selected: ${picked.join(' · ')}`
+      : 'Tap items above to build your checklist';
+  }
+</script>
+</body>
+</html>
