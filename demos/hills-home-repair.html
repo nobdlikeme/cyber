@@ -3,30 +3,59 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hill's Home Repair — Tulare, CA | Trusted Handyman &amp; Home Repairs</title>
+<title>Hill's Home Repair — CA Lic. #1134020 | Remodels, Electrical, Plumbing &amp; Construction</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
 <style>
-  :root { --linen:#FAF6F0; --card:#FFFFFF; --walnut:#1E1B18; --muted:#6B6259; --copper:#B45309; --line:rgba(30,27,24,0.12); }
+  :root { --linen:#FAF6F0; --card:#FFFFFF; --walnut:#1E1B18; --muted:#6B6259; --copper:#B45309; --copper-dark:#92400E; --line:rgba(30,27,24,0.12); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--linen); color:var(--walnut); font-family:'DM Sans',system-ui,sans-serif; padding-bottom:64px; }
+  body { margin:0; background:var(--linen); color:var(--walnut); font-family:'DM Sans',system-ui,sans-serif; padding-bottom:68px; }
   a { color:inherit; text-decoration:none; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
 
-  header { border-bottom:1px solid var(--line); background:rgba(250,246,240,0.95); position:sticky; top:0; z-index:30; }
-  header .inner { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+  .topbar { background:var(--walnut); color:#E7E0D8; font-size:12px; padding:8px 0; }
+  .topbar .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .topbar strong { color:#FBBF24; }
+
+  header { border-bottom:1px solid var(--line); background:rgba(250,246,240,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:30; }
+  header .inner { display:flex; justify-content:space-between; align-items:center; padding:14px 0; gap:16px; }
   .brand { font-family:'Merriweather',serif; font-size:21px; font-weight:900; }
   .brand span { color:var(--copper); }
-  .cta { padding:11px 18px; border-radius:8px; background:var(--copper); color:#FFF; font-weight:700; font-size:14px; }
+  .nav-links { display:flex; gap:24px; font-size:14px; font-weight:700; color:var(--muted); }
+  .nav-links a:hover { color:var(--walnut); }
+  .cta { padding:11px 18px; border-radius:8px; background:var(--copper); color:#FFF; font-weight:700; font-size:14px; transition:background 0.15s; display:inline-block; }
+  .cta:hover { background:var(--copper-dark); }
 
-  .hero { padding:60px 0 48px; }
+  .hero { padding:56px 0 44px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; }
   .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:#FEF3C7; color:#92400E; font-weight:700; font-size:12px; }
-  h1 { font-family:'Merriweather',serif; font-size:clamp(34px,4.6vw,54px); line-height:1.12; margin:16px 0; max-width:760px; }
-  .lead { font-size:17px; line-height:1.65; color:var(--muted); max-width:580px; margin:0 0 28px; }
+  .badge-lic { background:var(--walnut); color:#FDE68A; }
+  h1 { font-family:'Merriweather',serif; font-size:clamp(34px,4.6vw,54px); line-height:1.1; margin:16px 0; max-width:820px; }
+  .lead { font-size:17px; line-height:1.65; color:var(--muted); max-width:640px; margin:0 0 28px; }
 
-  /* Interactive Fix-It List Builder */
-  .builder { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 12px 32px rgba(30,27,24,0.06); }
+  /* 4 Core Services */
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:44px; }
+  .col { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--copper); border-radius:12px; padding:20px; }
+  .col h4 { margin:0 0 8px; font-size:16px; color:var(--walnut); }
+  .col p { margin:0; font-size:13.5px; color:var(--muted); line-height:1.55; }
+
+  /* Real Instagram Project Gallery */
+  .gallery-sec { padding:20px 0 56px; }
+  .sec-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
+  .sec-head h2 { font-family:'Merriweather',serif; font-size:32px; margin:0; }
+  .ig-link { font-size:13px; font-weight:700; color:var(--copper); }
+  .gal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .gal-card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.2s; }
+  .gal-card:hover { transform:translateY(-3px); }
+  .gal-card img { width:100%; height:230px; object-fit:cover; display:block; background:#E5DDD3; }
+  .gal-body { padding:16px 18px; }
+  .gal-tag { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--copper); }
+  .gal-body h4 { margin:4px 0 6px; font-size:16px; }
+  .gal-body p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+
+  /* Interactive Scope Builder */
+  .builder { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 12px 32px rgba(30,27,24,0.06); margin-bottom:56px; }
   .builder h3 { font-family:'Merriweather',serif; font-size:22px; margin:0 0 6px; }
   .builder p { margin:0 0 18px; font-size:14px; color:var(--muted); }
   .chips { display:flex; flex-wrap:wrap; gap:10px; }
@@ -34,68 +63,146 @@
   .chip.active { background:var(--walnut); color:#FFF; border-color:var(--walnut); }
   .summary { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
 
-  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:44px 0 64px; }
-  .col { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; }
-  .col h4 { margin:0 0 8px; font-size:17px; color:var(--copper); }
-  .col p { margin:0; font-size:14px; color:var(--muted); line-height:1.6; }
-
   .pitch-bar { position:fixed; bottom:0; left:0; right:0; background:#05070A; color:#F1F5F9; border-top:2px solid #38BDF8; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; z-index:50; }
   .pitch-bar a { color:#38BDF8; font-weight:700; }
-  @media(max-width:820px){ .cols{ grid-template-columns:1fr; } }
+
+  @media(max-width:920px){ .cols{ grid-template-columns:repeat(2,1fr); } .gal-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:640px){ .cols,.gal-grid{ grid-template-columns:1fr; } .nav-links{ display:none; } }
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>CA LIC. # 1134020</strong> · Professional Home Improvements &amp; Construction</span>
+    <span>Tulare, Visalia &amp; Central Valley · <strong>(559) 759-3808</strong></span>
+  </div>
+</div>
+
 <header>
   <div class="wrap inner">
     <div class="brand">Hill's <span>Home Repair</span></div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#projects">Recent Work</a>
+      <a href="#quote">Quote Builder</a>
+    </nav>
     <a href="tel:+15597593808" class="cta">Call (559) 759-3808</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <span class="badge">★ 5.0 Rated · 27 Tulare Reviews · Locally Trusted</span>
-    <h1>Small Repairs Done Right, Without the Runaround.</h1>
-    <p class="lead">Serving Tulare homeowners with honest pricing, neat workmanship, and a 5.0-star track record on every job—big or small.</p>
+    <div class="badges">
+      <span class="badge">★ 5.0 Rated · 27 Google Reviews</span>
+      <span class="badge badge-lic">CA LIC. # 1134020</span>
+    </div>
+    <h1>Licensed Remodels, Electrical, Plumbing &amp; General Construction.</h1>
+    <p class="lead">From full kitchen and exterior remodels to EV charger installs, copper plumbing, and custom decks—one trusted, licensed team across Tulare, Visalia, and the Central Coast.</p>
+    <a href="tel:+15597593808" class="cta">Call for a Free Quote: (559) 759-3808</a>
+  </div>
+</section>
 
-    <div class="builder">
-      <h3>Build Your Home Fix-It List</h3>
-      <p>Tap the repairs you need around the house, then call to knock them out in one visit:</p>
-      <div class="chips" id="chips">
-        <span class="chip active" onclick="toggleChip(this)">Door &amp; Lock Alignment</span>
-        <span class="chip" onclick="toggleChip(this)">Drywall Patch &amp; Texture</span>
-        <span class="chip" onclick="toggleChip(this)">Faucet / Toilet Repair</span>
-        <span class="chip" onclick="toggleChip(this)">Ceiling Fan / Light Swap</span>
-        <span class="chip" onclick="toggleChip(this)">Fence &amp; Gate Fix</span>
-        <span class="chip" onclick="toggleChip(this)">Caulking &amp; Weatherstrip</span>
+<section class="wrap" id="services">
+  <div class="cols">
+    <div class="col">
+      <h4>Full Remodels</h4>
+      <p>Kitchens, bathrooms, interior/exterior siding, flooring, and insurance water-damage restoration.</p>
+    </div>
+    <div class="col">
+      <h4>Electrical &amp; EV Chargers</h4>
+      <p>GM &amp; Tesla EV charger installs, sub-panels, recessed LED lighting, ceiling fans, and HVAC wiring.</p>
+    </div>
+    <div class="col">
+      <h4>Plumbing &amp; Piping</h4>
+      <p>ProPress copper water lines, underground PEX lines, fixtures, and well pressure system work.</p>
+    </div>
+    <div class="col">
+      <h4>General Construction</h4>
+      <p>Elevated decks, structural patio footings &amp; framing, exterior siding repair, and finish carpentry.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recent Completed Work</h2>
+      <a href="https://www.instagram.com/hills_home_repair/" target="_blank" rel="noopener" class="ig-link">@hills_home_repair on Instagram ↗</a>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-card">
+        <img src="/demos/assets/hills/exterior-remodel.png" alt="Full exterior home remodel with vertical siding and trim" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Exterior Remodel</div>
+          <h4>Full Home Siding &amp; Entry</h4>
+          <p>Complete exterior transformation with vertical siding, dark fascia trim, and covered front entry.</p>
+        </div>
       </div>
-      <div class="summary">
-        <span id="chipSummary" style="font-size:14px;font-weight:700;">Selected: Door &amp; Lock Alignment</span>
-        <a href="tel:+15597593808" class="cta">Call (559) 759-3808 to Schedule</a>
+      <div class="gal-card">
+        <img src="/demos/assets/hills/kitchen-cabinets.png" alt="Custom kitchen cabinet installation and herringbone flooring" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Kitchen Remodel</div>
+          <h4>Shaker Cabinets &amp; Herringbone Floor</h4>
+          <p>Precision cabinet &amp; island installation paired with recessed lighting and herringbone flooring.</p>
+        </div>
+      </div>
+      <div class="gal-card">
+        <img src="/demos/assets/hills/ev-charger.png" alt="GM Energy EV charger wall installation" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Electrical</div>
+          <h4>EV Charger &amp; Sub-Panel</h4>
+          <p>Clean garage wall-mounted GM Energy EV charger installation with dedicated circuit wiring.</p>
+        </div>
+      </div>
+      <div class="gal-card">
+        <img src="/demos/assets/hills/flooring-restoration.png" alt="Wide-plank laminate flooring and baseboard restoration" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Restoration &amp; Flooring</div>
+          <h4>2,000 sq ft Flood Restoration</h4>
+          <p>Full water-damage recovery featuring wide-plank Gem Core flooring and crisp new baseboards.</p>
+        </div>
+      </div>
+      <div class="gal-card">
+        <img src="/demos/assets/hills/pismo-deck.png" alt="Elevated deck build in Pismo Beach" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Construction</div>
+          <h4>Elevated Coastal Deck — Pismo</h4>
+          <p>Large custom elevated deck build engineered for coastal views and lasting structural strength.</p>
+        </div>
+      </div>
+      <div class="gal-card">
+        <img src="/demos/assets/hills/hardwood-refinish.png" alt="Resurfaced and refinished hardwood flooring" loading="lazy" />
+        <div class="gal-body">
+          <div class="gal-tag">Flooring</div>
+          <h4>Hardwood Floor Resurfacing</h4>
+          <p>Warm, smooth hardwood floor sanding and refinishing that brings living spaces back to life.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="cols">
-    <div class="col">
-      <h4>Interior Repairs</h4>
-      <p>Drywall patching, baseboards, sticky doors, cabinet hinges, and hardware upgrades.</p>
+<section class="wrap" id="quote">
+  <div class="builder">
+    <h3>Build Your Project List</h3>
+    <p>Tap the services you need, then call to schedule a free estimate:</p>
+    <div class="chips" id="chips">
+      <span class="chip active" onclick="toggleChip(this)">Kitchen / Bath Remodel</span>
+      <span class="chip" onclick="toggleChip(this)">EV Charger / Electrical</span>
+      <span class="chip" onclick="toggleChip(this)">Flooring &amp; Baseboards</span>
+      <span class="chip" onclick="toggleChip(this)">Plumbing / Copper Piping</span>
+      <span class="chip" onclick="toggleChip(this)">Deck / Patio Build</span>
+      <span class="chip" onclick="toggleChip(this)">Water-Damage Restoration</span>
     </div>
-    <div class="col">
-      <h4>Plumbing &amp; Fixtures</h4>
-      <p>Faucet replacements, garbage disposals, running toilets, and vanity fixture installs.</p>
-    </div>
-    <div class="col">
-      <h4>Exterior &amp; Honey-Do Lists</h4>
-      <p>Gate latches, fence boards, fascia touch-ups, and seasonal home safety checks.</p>
+    <div class="summary">
+      <span id="chipSummary" style="font-size:14px;font-weight:700;">Selected: Kitchen / Bath Remodel</span>
+      <a href="tel:+15597593808" class="cta">Call (559) 759-3808 for Quote</a>
     </div>
   </div>
 </section>
 
 <div class="pitch-bar">
-  <span>Preview site crafted for <strong>Hill's Home Repair</strong> by <a href="https://cyber-module.com" target="_blank">Cyber-Module</a></span>
+  <span>Preview site crafted for <strong>Hill's Home Repair (CA Lic. #1134020)</strong> by <a href="https://cyber-module.com" target="_blank">Cyber-Module</a></span>
   <span>Want this live on your domain? Call/Text <a href="tel:+13233513430">323-351-3430</a></span>
 </div>
 
@@ -103,7 +210,7 @@
   function toggleChip(el) {
     el.classList.toggle('active');
     const selected = [...document.querySelectorAll('.chip.active')].map(c => c.textContent);
-    document.getElementById('chipSummary').textContent = selected.length ? 'Selected: ' + selected.join(' · ') : 'Tap items above to build your list';
+    document.getElementById('chipSummary').textContent = selected.length ? 'Selected: ' + selected.join(' · ') : 'Tap items above to build your project list';
   }
 </script>
 </body>
