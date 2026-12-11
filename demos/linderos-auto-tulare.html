@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Linderos Auto Repair — Tulare, CA | 4.8★ Complete Auto Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#F8FAFC; --white:#FFFFFF; --ink:#0F172A; --muted:#475569; --blue:#2563EB; --blue-dark:#1D4ED8; --line:#E2E8F0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,sans-serif; padding-bottom:68px; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  header { background:var(--white); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+  header .inner { display:flex; justify-content:space-between; align-items:center; padding:16px 0; gap:16px; }
+  .brand { font-size:22px; font-weight:800; letter-spacing:-0.02em; }
+  .brand span { color:var(--blue); }
+  .cta { padding:11px 20px; border-radius:8px; background:var(--blue); color:#FFF; font-weight:700; font-size:14px; transition:background 0.15s; display:inline-block; }
+  .cta:hover { background:var(--blue-dark); }
+
+  .hero { padding:64px 0 56px; background:var(--white); border-bottom:1px solid var(--line); }
+  .hero-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center; }
+  .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:#EFF6FF; border:1px solid #BFDBFE; color:var(--blue-dark); font-size:12px; font-weight:700; }
+  h1 { font-size:clamp(36px,4.8vw,58px); line-height:1.05; letter-spacing:-0.03em; margin:16px 0; font-weight:800; }
+  .lead { font-size:17px; line-height:1.65; color:var(--muted); margin:0 0 28px; max-width:520px; }
+
+  .bay-widget { background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .bay-widget h3 { margin:0 0 6px; font-size:20px; }
+  .bay-widget p { margin:0 0 16px; font-size:13.5px; color:var(--muted); }
+  .bay-btns { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:16px; }
+  .bay-btn { padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--white); font-weight:700; font-size:13px; color:var(--ink); cursor:pointer; text-align:left; }
+  .bay-btn.active { background:var(--blue); border-color:var(--blue); color:#FFF; }
+  .bay-detail { background:var(--white); border:1px solid var(--line); border-radius:10px; padding:16px; font-size:14px; color:var(--muted); line-height:1.55; }
+  .bay-detail strong { color:var(--ink); display:block; margin-bottom:4px; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:56px 0; }
+  .card { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .card h4 { margin:0 0 8px; font-size:18px; color:var(--blue-dark); }
+  .card p { margin:0; font-size:14px; color:var(--muted); line-height:1.6; }
+
+  .pitch-bar { position:fixed; bottom:0; left:0; right:0; background:#05070A; color:#F1F5F9; border-top:2px solid #38BDF8; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; z-index:50; }
+  .pitch-bar a { color:#38BDF8; font-weight:700; }
+  @media(max-width:860px){ .hero-grid,.grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap inner">
+    <div class="brand">Linderos <span>Auto Repair</span></div>
+    <a href="tel:+15596871515" class="cta">Call (559) 687-1515</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">★ 4.8 Google Rating · 118 Tulare Reviews</span>
+      <h1>Tulare's Trusted Shop for Honest Auto Repair.</h1>
+      <p class="lead">Over 115 five-star-caliber reviews from local Valley drivers for dependable diagnostics, fair pricing, and repairs done right.</p>
+      <a href="tel:+15596871515" class="cta">Call for Appointment: (559) 687-1515</a>
+    </div>
+    <div class="bay-widget">
+      <h3>Quick Service Guide</h3>
+      <p>Select what your vehicle needs to see what's included:</p>
+      <div class="bay-btns">
+        <button class="bay-btn active" onclick="pickBay(0, this)">Engine &amp; Diagnostics</button>
+        <button class="bay-btn" onclick="pickBay(1, this)">Brakes &amp; Safety</button>
+        <button class="bay-btn" onclick="pickBay(2, this)">A/C &amp; Cooling</button>
+        <button class="bay-btn" onclick="pickBay(3, this)">Oil &amp; Tune-Ups</button>
+      </div>
+      <div class="bay-detail" id="bayDetail">
+        <strong>Computer &amp; Mechanical Diagnostics</strong>
+        Pinpoint check-engine lights, sensors, electrical faults, and drivability issues with a clear estimate before work begins.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h4>118+ Local Reviews</h4>
+      <p>Backed by a 4.8-star reputation across Tulare for straightforward communication and reliable repairs.</p>
+    </div>
+    <div class="card">
+      <h4>Cars, Trucks &amp; SUVs</h4>
+      <p>Routine maintenance, brakes, suspension, steering, and electrical service for domestic and import vehicles.</p>
+    </div>
+    <div class="card">
+      <h4>Transparent Pricing</h4>
+      <p>You get an honest breakdown of what needs attention now versus what can wait—no surprise bills.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pitch-bar">
+  <span>Preview site crafted for <strong>Linderos Auto Repair</strong> by <a href="https://cyber-module.com" target="_blank">Cyber-Module</a></span>
+  <span>Want this live on your domain? Call/Text <a href="tel:+13233513430">323-351-3430</a></span>
+</div>
+
+<script>
+  const bays = [
+    { t: "Computer & Mechanical Diagnostics", d: "Pinpoint check-engine lights, sensors, electrical faults, and drivability issues with a clear estimate before work begins." },
+    { t: "Complete Brake & Suspension Care", d: "Pads, rotors, calipers, shocks, struts, and steering checks to keep your family safe on Valley highways." },
+    { t: "Central Valley A/C & Radiator Service", d: "A/C leak checks, compressor repair, refrigerant recharge, and cooling system flushes built for 100°+ summers." },
+    { t: "Scheduled Oil & Preventative Maintenance", d: "Full-synthetic oil changes, filters, belts, hoses, batteries, and multi-point safety inspections." }
+  ];
+  function pickBay(i, btn) {
+    document.querySelectorAll('.bay-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('bayDetail').innerHTML = `<strong>${bays[i].t}</strong>${bays[i].d}`;
+  }
+</script>
+</body>
+</html>
