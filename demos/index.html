@@ -12,14 +12,15 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:'Space Grotesk',system-ui,sans-serif; padding:48px 24px; }
   a { color:inherit; text-decoration:none; }
-  .wrap { max-width:960px; margin:0 auto; }
+  .wrap { max-width:980px; margin:0 auto; }
   .mono { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cyan); }
   h1 { font-family:'Rajdhani',sans-serif; font-size:48px; text-transform:uppercase; margin:12px 0 8px; }
-  p.lead { color:var(--muted); margin:0 0 36px; }
-  .grid { display:grid; gap:18px; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; transition:border-color 0.2s; }
+  p.lead { color:var(--muted); margin:0 0 32px; }
+  .group-lbl { margin:32px 0 14px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+  .grid { display:grid; gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; transition:border-color 0.2s; }
   .card:hover { border-color:var(--cyan); }
-  .card h2 { margin:6px 0 4px; font-size:22px; }
+  .card h2 { margin:6px 0 4px; font-size:21px; }
   .card p { margin:0; color:var(--muted); font-size:14px; }
   .btn { padding:10px 18px; border-radius:8px; background:var(--cyan); color:#04070B; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; }
 </style>
@@ -27,22 +28,44 @@
 <body>
 <div class="wrap">
   <a href="/" class="mono">← Back to Cyber-Module</a>
-  <h1>Local Lead Pitch Demos</h1>
-  <p class="lead">Live preview sites built for top-rated local businesses without websites.</p>
+  <h1>Client Pitch Demos</h1>
+  <p class="lead">Unique, custom-designed preview websites built for high-rated businesses without websites.</p>
+
+  <div class="group-lbl">// Professional Services &amp; Trades (New)</div>
+  <div class="grid">
+    <a href="/demos/handyman-construction-la" class="card">
+      <div>
+        <div class="mono">Los Angeles, CA · 5.0★ (42 Reviews) · (747) 474-9660</div>
+        <h2>Handyman Construction L.A Inc.</h2>
+        <p>Architectural navy &amp; brass layout with interactive project estimator</p>
+      </div>
+      <span class="btn">Open Preview →</span>
+    </a>
+    <a href="/demos/hills-home-repair" class="card">
+      <div>
+        <div class="mono">Tulare, CA · 5.0★ (27 Reviews) · (559) 759-3808</div>
+        <h2>Hill's Home Repair</h2>
+        <p>Warm craftsman linen layout with interactive Fix-It List builder</p>
+      </div>
+      <span class="btn">Open Preview →</span>
+    </a>
+    <a href="/demos/410-garage-la" class="card">
+      <div>
+        <div class="mono">Los Angeles, CA · 4.9★ (193 Reviews) · (213) 628-8818</div>
+        <h2>410 Garage</h2>
+        <p>Midnight performance layout with vehicle-type service switcher</p>
+      </div>
+      <span class="btn">Open Preview →</span>
+    </a>
+  </div>
+
+  <div class="group-lbl">// Earlier Local Demos</div>
   <div class="grid">
     <a href="/demos/autotech-visalia" class="card">
       <div>
         <div class="mono">Visalia, CA · 4.6★ (99 Reviews) · (559) 625-5547</div>
         <h2>Autotech Service Center</h2>
-        <p>Auto Repair &amp; Diagnostics preview site</p>
-      </div>
-      <span class="btn">Open Preview →</span>
-    </a>
-    <a href="/demos/colimas-tacos" class="card">
-      <div>
-        <div class="mono">Central Valley, CA · 4.7★ (301 Reviews) · (559) 812-1005</div>
-        <h2>Colima's Street Tacos</h2>
-        <p>Restaurant &amp; Catering preview site</p>
+        <p>Industrial workshop UI with interactive symptom check</p>
       </div>
       <span class="btn">Open Preview →</span>
     </a>
@@ -50,7 +73,15 @@
       <div>
         <div class="mono">Visalia, CA · 4.6★ (72 Reviews) · (559) 631-6693</div>
         <h2>QR Lawn Services</h2>
-        <p>Lawn Care &amp; Tree Service preview site</p>
+        <p>Sunlit residential bento with interactive yard plan toggle</p>
+      </div>
+      <span class="btn">Open Preview →</span>
+    </a>
+    <a href="/demos/colimas-tacos" class="card">
+      <div>
+        <div class="mono">Central Valley, CA · 4.7★ (301 Reviews) · (559) 812-1005</div>
+        <h2>Colima's Street Tacos</h2>
+        <p>Warm editorial taqueria with interactive menu &amp; catering estimator</p>
       </div>
       <span class="btn">Open Preview →</span>
     </a>

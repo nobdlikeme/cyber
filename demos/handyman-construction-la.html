@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Handyman Construction L.A Inc. — Los Angeles, CA | Remodeling &amp; Repairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --navy:#0F172A; --paper:#F8FAFC; --white:#FFFFFF; --slate:#475569; --gold:#CA8A04; --line:#E2E8F0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--navy); font-family:'Plus Jakarta Sans',system-ui,sans-serif; padding-bottom:64px; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  header { background:var(--navy); color:#FFF; border-bottom:1px solid rgba(255,255,255,0.1); position:sticky; top:0; z-index:30; }
+  header .inner { display:flex; justify-content:space-between; align-items:center; padding:16px 0; gap:16px; }
+  .brand { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .brand span { color:#FACC15; }
+  .cta { padding:11px 20px; border-radius:6px; background:#FACC15; color:#0F172A; font-weight:700; font-size:14px; }
+
+  .hero { background:var(--navy); color:#FFF; padding:64px 0 72px; }
+  .hero-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:center; }
+  .badge { display:inline-block; padding:6px 12px; border-radius:4px; background:rgba(250,204,21,0.14); border:1px solid rgba(250,204,21,0.4); color:#FDE047; font-size:12px; font-weight:700; }
+  h1 { font-family:'Oswald',sans-serif; font-size:clamp(44px,5.4vw,68px); line-height:0.98; text-transform:uppercase; margin:18px 0 16px; }
+  .lead { color:#CBD5E1; font-size:17px; line-height:1.65; margin:0 0 28px; max-width:520px; }
+
+  /* Scope Estimator Card */
+  .scope-card { background:#1E293B; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:26px; }
+  .scope-card h3 { font-family:'Oswald',sans-serif; font-size:22px; text-transform:uppercase; margin:0 0 6px; letter-spacing:0.03em; }
+  .scope-card p { margin:0 0 16px; font-size:13px; color:#94A3B8; }
+  .scope-opts { display:grid; gap:8px; }
+  .scope-opt { padding:11px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.03); color:#E2E8F0; font-size:14px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:all 0.15s; }
+  .scope-opt.active { background:rgba(250,204,21,0.14); border-color:#FACC15; color:#FFF; }
+  .scope-out { margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); font-size:13px; color:#FDE047; font-weight:600; }
+
+  .sec { padding:64px 0; }
+  .sec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--navy); border-radius:10px; padding:24px; }
+  .card h4 { margin:0 0 8px; font-family:'Oswald',sans-serif; font-size:20px; text-transform:uppercase; }
+  .card p { margin:0; font-size:14px; color:var(--slate); line-height:1.6; }
+
+  .pitch-bar { position:fixed; bottom:0; left:0; right:0; background:#05070A; color:#F1F5F9; border-top:2px solid #38BDF8; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; z-index:50; }
+  .pitch-bar a { color:#38BDF8; font-weight:700; }
+  @media(max-width:860px){ .hero-grid,.sec-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap inner">
+    <div class="brand">Handyman Construction <span>L.A Inc.</span></div>
+    <a href="tel:+17474749660" class="cta">Call (747) 474-9660</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">★ 5.0 Perfect Rating · 42 Los Angeles Reviews</span>
+      <h1>Licensed-Quality Craftsmanship for L.A. Homes.</h1>
+      <p class="lead">From interior upgrades and drywall finishing to punch-list repairs, Los Angeles homeowners rate us 5.0 stars for clean work and reliable scheduling.</p>
+      <a href="tel:+17474749660" class="cta">Request Estimate: (747) 474-9660</a>
+    </div>
+    <div class="scope-card">
+      <h3>Interactive Project Estimator</h3>
+      <p>Select the work you need to see typical turnaround:</p>
+      <div class="scope-opts">
+        <div class="scope-opt active" onclick="pickScope(this, 'Half-Day to 1 Day · Clean finish &amp; color match')"><span>Drywall Patch &amp; Interior Paint</span><span>✓</span></div>
+        <div class="scope-opt" onclick="pickScope(this, '1–2 Days · Precision carpentry &amp; hardware')"><span>Doors, Trim &amp; Cabinet Framing</span><span>+</span></div>
+        <div class="scope-opt" onclick="pickScope(this, 'Same-Day · Safe installation &amp; testing')"><span>Fixtures, Lighting &amp; Mounting</span><span>+</span></div>
+        <div class="scope-opt" onclick="pickScope(this, 'Custom Timeline · Walkthrough &amp; written bid')"><span>Kitchen / Bath Refresh</span><span>+</span></div>
+      </div>
+      <div class="scope-out" id="scopeOut">Estimated Turnaround: Half-Day to 1 Day · Clean finish &amp; color match</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap sec-grid">
+    <div class="card">
+      <h4>Interior Remodeling</h4>
+      <p>Framing, drywall, flooring, baseboards, and room refreshes completed cleanly without disrupting your home.</p>
+    </div>
+    <div class="card">
+      <h4>Carpentry &amp; Doors</h4>
+      <p>Custom shelving, door hanging, locksets, trim carpentry, and deck or gate repairs built to last.</p>
+    </div>
+    <div class="card">
+      <h4>Home Maintenance</h4>
+      <p>Plumbing &amp; lighting fixture swaps, TV mounting, caulking, and full property turn-key checklists.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pitch-bar">
+  <span>Preview site crafted for <strong>Handyman Construction L.A Inc.</strong> by <a href="https://cyber-module.com" target="_blank">Cyber-Module</a></span>
+  <span>Want this live on your domain? Call/Text <a href="tel:+13233513430">323-351-3430</a></span>
+</div>
+
+<script>
+  function pickScope(el, text) {
+    document.querySelectorAll('.scope-opt').forEach(o => { o.classList.remove('active'); o.lastElementChild.textContent = '+'; });
+    el.classList.add('active');
+    el.lastElementChild.textContent = '✓';
+    document.getElementById('scopeOut').innerHTML = 'Estimated Turnaround: ' + text;
+  }
+</script>
+</body>
+</html>
